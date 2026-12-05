@@ -68,7 +68,7 @@
 </ol>
 <p>Use the <strong>Test it</strong> button in Kept to check the whole path without paying.</p></details>
 <details><summary>How do I set it up on iOS 26?</summary>
-<p>On iOS 26 the trigger is a tap on a reader instead of a Wallet notification. Kept&rsquo;s setup guide shows the steps for iOS 26. In short, you add Kept&rsquo;s ready-made &ldquo;Kept &middot; Tap&rdquo; shortcut and run it once to allow it. Then, in the Shortcuts app, you make an automation that starts when a card is tapped, choose your cards, set it to Run Immediately with Notify When Run off, and pick &ldquo;Kept &middot; Tap&rdquo; under My Shortcuts. Apple does not let an app create automations for you, so this takes a few minutes, once.</p></details>
+<p>On iOS 26 the trigger is a tap on a reader instead of a Wallet notification. Kept&rsquo;s setup guide shows the steps for iOS 26. In short, you add Kept&rsquo;s ready-made &ldquo;Kept &middot; Tap&rdquo; shortcut and run it once to allow it. Then, in the Shortcuts app, you make an automation that starts when a card is tapped, choose your cards, set it to Run Immediately with Notify When Run off, and pick &ldquo;Kept &middot; Tap&rdquo; under My Shortcuts. Last, you pay once with your iPhone unlocked and tap Always Allow if iOS asks to share the payment with Kept. Apple does not let an app create automations for you, so this takes a few minutes, once.</p></details>
 <details><summary>My bank does not send Wallet notifications. What now?</summary>
 <p>Use the tap-to-pay route described for iOS 26. It works without a bank notification, and Kept&rsquo;s setup guide covers it. If both routes are on, Kept merges them so one payment is not logged twice. If neither works for your card, add expenses with quick add from Control Center, the Action Button, Siri or the Apple Watch app.</p></details>
 <details><summary>Why did a payment not log?</summary>
@@ -89,15 +89,17 @@
 
 <h2 id="reminders">Reminders</h2>
 <details><summary>What reminders does Kept send?</summary>
-<p>Kept can tell you about three things. All of them are local notifications made on your iPhone.</p>
+<p>Kept can tell you about five things. All of them are local notifications made on your iPhone.</p>
 <ul>
 <li><strong>Upcoming charges.</strong> A heads-up before a recurring expense, by default one day before around 9:00. In the notification you can tap &ldquo;I cancelled it&rdquo; to stop that recurring payment, or &ldquo;Skip this time&rdquo; to skip only that one. Doing nothing changes nothing.</li>
+<li><strong>Free trials.</strong> If you mark a subscription&rsquo;s free trial, Kept reminds you before the first charge, by default two days before.</li>
 <li><strong>Budget alerts.</strong> When a payment takes a budget past 80% and past 100%. Alerts for category budgets are part of Kept Pro.</li>
 <li><strong>Automatic logging.</strong> If nothing has been logged automatically for a while, or several payments still wait for a category.</li>
+<li><strong>Month in Review.</strong> At 9:00 on the day a new month starts (the 1st, or your payday if your month starts then), when last month&rsquo;s review is ready.</li>
 </ul>
-<p>To keep this calm, Kept sends at most one scheduled reminder a day and stays quiet from 21:00 to 9:00. A budget alert right after you pay is the exception.</p></details>
+<p>To keep this calm, Kept sends at most one scheduled reminder a day (a free trial&rsquo;s reminder and Month in Review can come on top of it) and stays quiet from 21:00 to 9:00. A budget alert right after you pay is the exception.</p></details>
 <details><summary>How do I turn reminders off?</summary>
-<p>Open Settings &gt; Notifications and switch off the reminders you do not want. For one recurring payment, open it in Recurring and change &ldquo;Remind me&rdquo;. For one budget, use the alert switch in the budget editor. You can also turn off all of Kept&rsquo;s notifications in iOS Settings, but then payment notifications stop too.</p></details>
+<p>Open Settings in Kept and, under Reminders, switch off the ones you do not want. For one recurring payment, open it in Recurring and change &ldquo;Remind me&rdquo;. For one budget, use the alert switch in the budget editor. You can also turn off all of Kept&rsquo;s notifications in iOS Settings, but then payment notifications stop too.</p></details>
 
 <h2 id="receipt-scanning">Receipt scanning</h2>
 <details><summary>How do I scan a receipt?</summary>
@@ -114,9 +116,9 @@
 
 <h2 id="budgets">Budgets</h2>
 <details><summary>How do budgets work?</summary>
-<p>Open the Budgets tab. An overall monthly budget is free. Budgets for single categories are part of Kept Pro. Kept shows what is left and, where it applies, a daily allowance. Unused money can carry over to the next period. To start your month on payday, change Settings &gt; Month starts on day.</p></details>
+<p>Open the Budgets tab. An overall monthly budget is free. Budgets for single categories are part of Kept Pro. Kept shows what is left and, where it applies, a daily allowance. For the overall budget, the recurring payments still due this month are set aside first, so you see what is free to spend after your bills. Unused money can carry over to the next period. To start your month on payday, change Settings &gt; Month starts on day.</p></details>
 <details><summary>Why is a payment missing from my totals?</summary>
-<p>Kept adds up payments in the currency set in Settings &gt; Currency. A payment in another currency shows in your log but is not counted in totals, and Kept does not convert currencies.</p></details>
+<p>Kept adds up payments in the currency set in Settings &gt; Currency. A payment in another currency is counted at the rate of the day you paid. Until Kept has that rate, the payment shows in your log but is not counted yet. If you change the currency, earlier payments in the old one are not counted in totals.</p></details>
 
 <h2 id="splitting-with-friends">Splitting with friends</h2>
 <details><summary>How does splitting work?</summary>
