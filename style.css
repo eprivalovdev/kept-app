@@ -39,6 +39,9 @@
   --ahead-b: #FF8A00;
   --ok-a: #B3D7FF;
   --ok-b: #007AFF;
+  --bead: #FFFFFF;
+  --bead-ring: #B0BCC2;
+  --accent-soft: rgb(0 122 255 / .14);
   --card-shadow: 0 4px 14px rgb(123 144 154 / .10);
   --float-shadow: 0 10px 24px rgb(0 0 0 / .18);
   --ui-shadow: 0 1px 2px rgb(17 19 21 / .04), 0 12px 32px rgb(17 19 21 / .08);
@@ -87,6 +90,9 @@
     --ahead-a: #FFC44D;
     --ahead-b: #FF9F1A;
     --ok-a: #1B4F8A;
+    --bead: #E5F2FF;
+    --bead-ring: #7B909A;
+    --accent-soft: rgb(10 132 255 / .24);
     --card-shadow: none;
     --ui-shadow: 0 0 0 1px rgb(255 255 255 / .04), 0 16px 40px rgb(0 0 0 / .5);
   }
@@ -387,7 +393,7 @@ header.site nav a { display: inline-flex; align-items: center; min-height: 44px;
 .ph-bar { left: 20px; top: 277px; width: 350px; height: 7px; }
 .bar-in { left: 0; top: 0; width: 350px; height: 7px; }
 .ph-bar .bar-fill { --p: .634; }
-.bar-tick { top: -3px; width: 3px; height: 13px; margin-left: -1.5px; border-radius: 2px; background: var(--text); }
+.ph-bar .bead { --pace: 56.7%; }
 
 .list { left: 0; top: 302px; width: 390px; height: 544px; }
 .lh { left: 20px; width: 350px; height: 40px; }
@@ -472,34 +478,37 @@ header.site nav a { display: inline-flex; align-items: center; min-height: 44px;
 .capsule-ui { left: 16px; bottom: 16px; width: 308px; height: 52px; border-radius: 26px; background: var(--btn-bg); color: var(--btn-fg); display: grid; place-items: center; font-weight: 700; font-size: 17px; }
 .capsule-ui span { position: static; }
 
-.bd-card { left: 10px; top: 66px; width: 340px; height: 296px; }
+.bd-card { left: 10px; top: 66px; width: 340px; height: 284px; }
 .bd-head { left: 20px; top: 18px; width: 300px; height: 24px; }
 .bd-head b { left: 0; top: 0; font-weight: 800; font-size: 17px; }
 .bd-head span { right: 0; top: 2px; font-weight: 600; font-size: 13px; color: var(--text-2); }
-.gauge { left: 40px; top: 50px; width: 260px; height: 140px; }
-.g-track { left: 0; top: 0; width: 260px; height: 140px; }
-.g-track path { stroke: var(--separator); }
-.g-clip { left: 0; top: 0; width: 260px; height: 130px; overflow: hidden; }
-.g-rot { left: 0; top: 0; width: 260px; height: 260px; transform-origin: 130px 130px; transform: rotate(114deg); }
-.g-rot svg { width: 260px; height: 260px; }
-.g-cap { left: 10px; top: 130px; width: 20px; height: 10px; border-radius: 0 0 10px 10px; background: var(--ahead-a); }
-.g-tick { left: 130px; top: 130px; width: 0; height: 0; transform: rotate(var(--a)); }
-.g-tick::after { content: ""; position: absolute; left: -126px; top: -1.5px; width: 32px; height: 3px; border-radius: 2px; background: var(--text); }
-.g-pct { left: 0; top: 64px; width: 260px; text-align: center; }
-.g-pct .num { position: relative; display: block; margin: 0 auto; width: 120px; height: 28px; font-weight: 800; font-size: 24px; line-height: 28px; }
-.g-pct i { position: static; display: block; font-style: normal; font-weight: 600; font-size: 13px; color: var(--text-2); }
-.bd-left { left: 0; top: 190px; width: 340px; height: 48px; text-align: center; font-weight: 800; font-size: 40px; line-height: 48px; letter-spacing: -.02em; }
-.bd-sub { left: 0; top: 238px; width: 340px; text-align: center; font-weight: 600; font-size: 14px; color: var(--text-2); }
-.bd-pace { left: 0; top: 262px; width: 340px; display: flex; justify-content: center; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; color: var(--warning); }
-.bd-pace .dot { position: static; width: 7px; height: 7px; border-radius: 50%; background: var(--ahead-b); }
-.bd-minis { left: 10px; top: 374px; width: 340px; height: 106px; }
-.mini { top: 0; width: 165px; height: 106px; border-radius: 22px; }
+/* 1.2: the big amount left, the bar with the pace bead and the two tiles (the semicircle gauge of 1.1 is gone) */
+.bd-amt { left: 20px; top: 48px; width: 300px; height: 50px; font-weight: 800; font-size: 42px; line-height: 50px; letter-spacing: -.02em; }
+.bd-cap { left: 20px; top: 100px; font-weight: 600; font-size: 14px; line-height: 18px; color: var(--text-2); white-space: nowrap; }
+.bd-status { left: 20px; top: 130px; width: 300px; height: 18px; }
+.bd-used { left: 0; top: 0; width: 90px; height: 18px; font-weight: 600; font-size: 13px; line-height: 18px; color: var(--text-2); }
+.bd-pace { right: 0; top: 0; font-weight: 700; font-size: 13px; line-height: 18px; color: var(--warning); white-space: nowrap; }
+.bd-bar { left: 20px; top: 153px; width: 300px; height: 11px; }
+.bd-bar .bar { left: 0; top: 2px; width: 300px; height: 7px; }
+.bead { left: var(--pace, 56.7%); top: 50%; width: 11px; height: 11px; margin: -5.5px 0 0 -5.5px; border-radius: 50%; background: var(--bead); box-shadow: inset 0 0 0 2px var(--bead-ring); }
+.bd-tiles { left: 12px; top: 178px; width: 316px; height: 92px; }
+.bdt { top: 0; width: 154px; height: 92px; border-radius: 18px; background: var(--surface); box-shadow: 0 0 0 1px var(--hairline); }
+.bdt:nth-child(1) { left: 0; } .bdt:nth-child(2) { right: 0; }
+.bdt-h { left: 11px; top: 11px; display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 13px; white-space: nowrap; }
+.bdt-h .soft { position: static; display: grid; place-items: center; width: 24px; height: 24px; border-radius: 7px; background: var(--accent-soft); color: var(--accent-text); }
+.soft svg { position: static; width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.bdt-a { left: 11px; top: 44px; width: 132px; height: 24px; font-weight: 800; font-size: 20px; line-height: 24px; }
+.bdt-d { left: 11px; top: 69px; width: 136px; height: 16px; font-weight: 600; font-size: 12px; line-height: 16px; color: var(--text-2); white-space: nowrap; }
+.bd-minis { left: 10px; top: 362px; width: 340px; height: 116px; }
+.mini { top: 0; width: 165px; height: 116px; border-radius: 22px; }
 .mini:nth-child(1) { left: 0; } .mini:nth-child(2) { right: 0; }
 .mini-h { left: 14px; top: 14px; display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 14px; white-space: nowrap; }
 .mini-h .tile { position: static; }
-.mini-a { left: 14px; top: 48px; width: 110px; height: 26px; font-weight: 800; font-size: 22px; line-height: 26px; }
-.mini-l { left: 14px; top: 74px; font-weight: 600; font-size: 12px; color: var(--text-2); display: none; }
-.mini-bar { left: 14px; bottom: 14px; width: 137px; height: 6px; border-radius: 3px; }
+.mini-a { left: 14px; top: 46px; width: 140px; height: 24px; font-weight: 800; font-size: 19px; line-height: 24px; white-space: nowrap; }
+.mini-bar { left: 14px; top: 76px; width: 137px; height: 10px; }
+.mini-bar .bar { left: 0; top: 2px; width: 137px; height: 6px; border-radius: 3px; }
+.mini-bar .bead { width: 10px; height: 10px; margin: -5px 0 0 -5px; }
+.mini-of { left: 14px; top: 92px; width: 140px; height: 16px; font-weight: 600; font-size: 12px; line-height: 16px; color: var(--text-2); white-space: nowrap; }
 .pay-chip { left: 40px; top: 4px; width: 280px; height: 52px; border-radius: 26px; background: var(--surface); box-shadow: 0 0 0 1px var(--hairline), var(--float-shadow); opacity: 0; }
 .pay-chip .tile { left: 14px; top: 14px; }
 .pay-chip b { left: 48px; top: 16px; font-weight: 700; font-size: 15px; }

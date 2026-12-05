@@ -565,31 +565,41 @@
   function budgetLoop() {
     const root = $('[data-stage="budget"]'); if (!root) return null;
     const L = 9000, lp = new Loop('budget', L);
-    const ui = $('.ui', root), rot = $('[data-grot]', root);
+    const ui = $('.ui', root), gbar = $('[data-gbar]', root);
     const chips = $$('[data-paychip]', root);
     const mb = [$('[data-mb0]', root), $('[data-mb1]', root)];
-    const budget = 2100, mbW = 137;
+    // Groceries' amber fill over its blue one: it fades in when the category runs ahead of the month, as the app's bar
+    // turns from the on-track gradient to the ahead one (PaceBarView: ahead = spent share > month gone + 5 %).
+    const mbAhead = $('[data-mb0a]', root);
+    const budget = 2100, barW = 300, mbW = 137, days = 13, bills = 57.98;
     const spent = [1329.60, 1413.80, 1440.20];
     const cat = [{ lim: 800, spent: [463.80, 548.00, 548.00] }, { lim: 200, spent: [166.30, 166.30, 192.70] }];
-    const deg = v => v / budget * 180;
-    lp.init(rot, { r: deg(spent[0]) }).init(ui, { o: 1 });
-    mb.forEach((b, i) => lp.init(b, { x: (cat[i].spent[0] / cat[i].lim - 1) * mbW }));
+    const left = spent.map(s => r3(budget - s));
+    // Free after bills = what is left minus the bills still due; a day = that over the days to go, rounded down to the cent.
+    const free = left.map(l => r3(l - bills));
+    const daily = free.map(f => Math.floor(Math.round(f * 100) / days) / 100);
+    const bx = v => (v / budget - 1) * barW, cx = (j, v) => (v / cat[j].lim - 1) * mbW;
+    lp.init(gbar, { x: bx(spent[0]) }).init(ui, { o: 1 });
+    mb.forEach((b, j) => lp.init(b, { x: cx(j, cat[j].spent[0]) }));
+    lp.init(mbAhead, { x: cx(0, cat[0].spent[0]), o: 0 });
     chips.forEach(c => lp.init(c, { y: -26, s: 0.96, o: 0 }));
-    const target = [{ x: 92.5 - 180, y: 374 + 53 - 30 }, { x: 257.5 - 180, y: 374 + 53 - 30 }];
+    const target = [{ x: 92.5 - 180, y: 362 + 58 - 30 }, { x: 257.5 - 180, y: 362 + 58 - 30 }];
     const step = (i, T0) => {
       const c = chips[i];
       lp.to(c, T0, { y: 0, s: 1, o: 1, od: 200 }, D.on, E.on);
       lp.to(c, T0 + 1200, { x: target[i].x, y: target[i].y, s: 0.3, o: 0, od: 380, oe: E.in }, 560, E.nav);
       lp.jump(c, T0 + 1900, { x: 0, y: -26, s: 0.96 });
       const H = T0 + 1550;
-      lp.to(rot, H, { r: deg(spent[i + 1]) }, 700, E.nav);
-      mb.forEach((b, j) => { if (cat[j].spent[i + 1] !== cat[j].spent[i]) lp.to(b, H, { x: (cat[j].spent[i + 1] / cat[j].lim - 1) * mbW }, D.nav, E.nav); });
+      lp.to(gbar, H, { x: bx(spent[i + 1]) }, D.nav, E.nav);
+      mb.forEach((b, j) => { if (cat[j].spent[i + 1] !== cat[j].spent[i]) lp.to(b, H, { x: cx(j, cat[j].spent[i + 1]) }, D.nav, E.nav); });
+      if (cat[0].spent[i + 1] !== cat[0].spent[i]) lp.to(mbAhead, H, { x: cx(0, cat[0].spent[i + 1]), o: 1, od: 320, oe: E.io }, D.nav, E.nav);
     };
     step(0, 900); step(1, 4300);
     const R = 7800, Z = R + 280;
     lp.fade(ui, R, 0, 260, E.io);
-    lp.jump(rot, Z, { r: deg(spent[0]) });
-    mb.forEach((b, i) => lp.jump(b, Z, { x: (cat[i].spent[0] / cat[i].lim - 1) * mbW }));
+    lp.jump(gbar, Z, { x: bx(spent[0]) });
+    mb.forEach((b, j) => lp.jump(b, Z, { x: cx(j, cat[j].spent[0]) }));
+    lp.jump(mbAhead, Z, { x: cx(0, cat[0].spent[0]), o: 0 });
     lp.fade(ui, Z + 20, 1, 400, E.io);
     const at = i => i === 1 ? 900 + 1550 : 4300 + 1550;
     const seq = (vals, fmt) => {
@@ -598,10 +608,14 @@
       out.push({ at: Z, text: fmt(vals[0]), instant: true });
       return out;
     };
-    textSeq(lp, $('[data-gpct]', root), seq(spent.map(s => Math.round(s / budget * 100)), v => v + '%'));
-    textSeq(lp, $('[data-gleft]', root), seq(spent.map(s => r3(budget - s)), money));
-    textSeq(lp, $('[data-ml0]', root), seq(cat[0].spent.map(s => r3(cat[0].lim - s)), money), { mode: 'line' });
-    textSeq(lp, $('[data-ml1]', root), seq(cat[1].spent.map(s => r3(cat[1].lim - s)), money), { mode: 'line' });
+    textSeq(lp, $('[data-gleft]', root), seq(left, money));
+    textSeq(lp, $('[data-gpct]', root), seq(spent.map(s => Math.round(s / budget * 100)), v => v + '% used'), { mode: 'line' });
+    textSeq(lp, $('[data-free]', root), seq(free, money));
+    textSeq(lp, $('[data-daily]', root), seq(daily, v => 'About ' + money(v) + ' a day'), { mode: 'line' });
+    cat.forEach((c, j) => {
+      textSeq(lp, $(`[data-ml${j}]`, root), seq(c.spent.map(s => r3(c.lim - s)), v => money(v) + ' left'), { mode: 'line' });
+      textSeq(lp, $(`[data-mo${j}]`, root), seq(c.spent, v => money(v) + ' of ' + money(c.lim)), { mode: 'line' });
+    });
     lp.still = 3200;
     return lp.build();
   }
